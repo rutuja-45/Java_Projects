@@ -1,45 +1,67 @@
+
 import java.util.*;
+
 class todo
 {
-    static Scanner sc = new Scanner (System.in);
-    static ArrayList <String>task = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<String> task = new ArrayList<>();
+
     static void add()
     {
-        System.out.println("Add a task");
+        System.out.println("Add a task:");
         String temp = sc.nextLine();
         task.add(temp);
     }
+
     static void delete()
     {
+        view();
 
+        System.out.println("Enter task number to delete:");
+        int no = Integer.parseInt(sc.nextLine());
+
+        task.remove(no - 1);
+
+        System.out.println("Task deleted successfully!");
     }
+
     static void view()
     {
-        for(int i=0;i<task.size();i++)
+        for(int i = 0; i < task.size(); i++)
         {
-            System.out.println(task.get(i));
+            System.out.println((i + 1) + ". " + task.get(i));
         }
     }
+
     public static void main(String args[])
     {
-        while(true){
-        System.out.println("Enter your choice:");
-        System.out.println("1.add , 2.delete, 3.view 4.exit");
-        String ch = sc.nextLine();
-        switch(ch){
+        while(true)
+        {
+            System.out.println("\nEnter your choice:");
+            System.out.println("1. Add");
+            System.out.println("2. Delete");
+            System.out.println("3. View");
+            System.out.println("4. Exit");
+
+            String ch = sc.nextLine();
+
+            switch(ch)
+            {
                 case "1":
                     add();
                     break;
+
                 case "2":
                     delete();
                     break;
-                
+
                 case "3":
                     view();
                     break;
+
                 case "4":
                     return;
-        }
+            }
         }
     }
 }
