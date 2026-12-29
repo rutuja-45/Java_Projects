@@ -73,6 +73,9 @@ class todo
 
                 case "4":
                     return;
+                
+                 default:
+               System.out.println("Invalid choice");
             }
         }
     }
