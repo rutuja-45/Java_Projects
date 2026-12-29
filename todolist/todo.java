@@ -18,11 +18,23 @@ class todo
         view();
 
         System.out.println("Enter task number to delete:");
-        int no = Integer.parseInt(sc.nextLine());
+        try
+        {
+             int no = Integer.parseInt(sc.nextLine());
+             task.remove(no - 1);
+             System.out.println("Task deleted successfully!");
+        }
+       catch(NumberFormatException e)
+       {
+        System.out.println("please Enter a number");
+       }
 
-        task.remove(no - 1);
+        catch(IndexOutOfBoundsException e)
+        {
+            System.out.println("Please Enter a valid task number");
+        }
 
-        System.out.println("Task deleted successfully!");
+        
     }
 
     static void view()
