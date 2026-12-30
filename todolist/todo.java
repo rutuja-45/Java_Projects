@@ -69,8 +69,27 @@ class todo
         }
     }
 
+    static void load()
+    {
+       try( BufferedReader bf = new BufferedReader(new FileReader ("tasks.txt")))
+       {
+            String line = bf.readLine();
+            while(line != null)
+            {
+                task.add(line);
+                line= bf.readLine();
+            }
+       }
+       catch(IOException e)
+       {
+        System.out.println("No saved tasks yet");
+       }
+
+    }
+
     public static void main(String args[])
     {
+        load();
         while(true)
         {
             System.out.println("\nEnter your choice:");
