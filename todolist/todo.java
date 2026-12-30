@@ -1,4 +1,4 @@
-
+import java.io.*;
 import java.util.*;
 
 class todo
@@ -6,23 +6,30 @@ class todo
     static Scanner sc = new Scanner(System.in);
     static ArrayList<String> task = new ArrayList<>();
 
+
     static void add()
     {
         System.out.println("Add a task:");
         String temp = sc.nextLine();
         task.add(temp);
+        save();
     }
 
     static void delete()
     {
         view();
-
-        System.out.println("Enter task number to delete:");
+        if(task.isEmpty())
+        {
+            System.out.println("No tasks available to delete");
+        }
+       
         try
         {
+             System.out.println("Enter task number to delete:");
              int no = Integer.parseInt(sc.nextLine());
              task.remove(no - 1);
              System.out.println("Task deleted successfully!");
+              save();
         }
        catch(NumberFormatException e)
        {
@@ -33,7 +40,7 @@ class todo
         {
             System.out.println("Please Enter a valid task number");
         }
-
+       
         
     }
 
@@ -42,6 +49,22 @@ class todo
         for(int i = 0; i < task.size(); i++)
         {
             System.out.println((i + 1) + ". " + task.get(i));
+        }
+    }
+
+    static void save()
+    {
+        try( FileWriter fw = new FileWriter("tasks.txt"))
+        {
+           
+            for(int i=0;i<task.size();i++)
+            {
+                fw.write(task.get(i)+ "\n");
+            }
+        }
+        catch(IOException e)
+        {
+            System.out.print("Could not save");
         }
     }
 
