@@ -21,6 +21,7 @@ class todo
         if(task.isEmpty())
         {
             System.out.println("No tasks available to delete");
+            return ;
         }
        
         try
